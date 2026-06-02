@@ -1,5 +1,6 @@
 import React from 'react';
 import { Expense, Budget, Category } from '../utils/types';
+import { getCurrentMonthReference } from '../utils/date';
 import { TrendingUp, AlertTriangle, Sparkles, Award } from 'lucide-react';
 
 interface SummaryCardsProps {
@@ -13,10 +14,7 @@ export const SummaryCards: React.FC<SummaryCardsProps> = ({
   budgets,
   currencySymbol,
 }) => {
-  // Get current date details based on system time (June 2026)
-  const today = new Date('2026-06-01');
-  const currentYear = today.getFullYear();
-  const currentMonth = today.getMonth();
+  const { year: currentYear, month: currentMonth } = getCurrentMonthReference();
 
   // 1. Calculate money spent this month
   const spentThisMonth = expenses.reduce((sum, exp) => {
@@ -46,9 +44,6 @@ export const SummaryCards: React.FC<SummaryCardsProps> = ({
     const spent = categorySpending[b.category] || 0;
     return spent > b.limit;
   });
-
-  // Calculate daily average this month (assume 1 day passed since June 1 is the local system date)
-  const dailyAverageThisMonth = spentThisMonth / 1; // June 1st, so 1 day
 
   // 4. Overalls
   const totalAllTime = expenses.reduce((sum, e) => sum + e.amount, 0);

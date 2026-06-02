@@ -2,6 +2,7 @@
 import React, { useState, useMemo } from 'react';
 import { Expense, Budget, Category,DateFilterType } from '../utils/types';
 import { CATEGORIES } from '../utils/constants';
+import { getCurrentMonthReference } from '../utils/date';
 import { 
   Trash2, Edit, Download, Filter, Search, RotateCcw,
   ArrowUpDown, Inbox, Check
@@ -30,9 +31,7 @@ export const ExpenseList: React.FC<ExpenseListProps> = ({
   // Sorting
   const [sortDirection, setSortDirection] = useState<'desc' | 'asc'>('desc');
 
-  // Today reference (June 1, 2026)
-  const REF_YEAR = 2026;
-  const REF_MONTH = 5; // June is 0-indexed month 5
+  const { year: REF_YEAR, month: REF_MONTH } = getCurrentMonthReference();
 
   // 1. Core Filtering Logic
   const filteredExpenses = useMemo(() => {

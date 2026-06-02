@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { Expense, Budget, Category } from '../utils/types';
 import { CATEGORIES } from '../utils/constants';
+import { getCurrentMonthReference } from '../utils/date';
 import { DollarSign, ShieldAlert, CheckCircle2, Award } from 'lucide-react';
 
 interface ExpenseChartsProps {
@@ -17,10 +18,7 @@ export const ExpenseCharts: React.FC<ExpenseChartsProps> = ({
 }) => {
   const [hoveredCategory, setHoveredCategory] = useState<Category | null>(null);
 
-  // Get current date details (June 2026)
-  const today = new Date('2026-06-01');
-  const currentYear = today.getFullYear();
-  const currentMonth = today.getMonth();
+  const { year: currentYear, month: currentMonth } = getCurrentMonthReference();
 
   // Aggregate spending per category for "this month"
   const monthlyCategoryTotals = budgets.reduce((acc, b) => {

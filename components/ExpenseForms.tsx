@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { Expense, Budget, Category } from '../utils/types';
 import { CATEGORIES } from '../utils/constants';
+import { getNextJuneFirstString } from '../utils/date';
 import { PlusCircle, Edit3, X, Calendar, DollarSign, FileText } from 'lucide-react';
 
 interface ExpenseFormProps {
@@ -25,7 +26,7 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({
   // Form error states
   const [errors, setErrors] = useState<{ amount?: string; category?: string; date?: string }>({});
 
-  const TODAY_STR = '2026-06-01';
+  const MAX_DATE_STR = getNextJuneFirstString();
 
   useEffect(() => {
     if (editingExpense) {
@@ -37,7 +38,7 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({
     } else {
       setAmount('');
       setCategory('');
-      setDate(TODAY_STR);
+      setDate(MAX_DATE_STR);
       setNote('');
       setErrors({});
     }
@@ -64,9 +65,9 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({
       newErrors.date = 'Transaction date is required.';
     } else {
       const selectedDate = new Date(date);
-      const limitDate = new Date(TODAY_STR);
+      const limitDate = new Date(MAX_DATE_STR);
       if (selectedDate > limitDate) {
-        newErrors.date = 'Future spending log entries (beyond Jun 1, 2026) are not allowed.';
+        newErrors.date = 'Future spending log entries beyond the allowed date are not allowed.';
       }
     }
 
@@ -88,7 +89,7 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({
     if (!editingExpense) {
       setAmount('');
       setCategory('');
-      setDate(TODAY_STR);
+      setDate(MAX_DATE_STR);
       setNote('');
     }
   };
@@ -179,7 +180,7 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({
           </label>
           <input
             type="date"
-            max={TODAY_STR}
+            max={MAX_DATE_STR}
             value={date}
             onChange={(e) => setDate(e.target.value)}
             className="w-full border-2 border-black rounded-none px-3 py-2.5 text-xs font-black text-black bg-white focus:bg-[#EFFF00]/10"

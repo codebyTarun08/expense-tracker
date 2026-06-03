@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Expense Tracker",
-  description: "A pristine, responsive dashboard for logging daily expenses, managing budgets, and analyzing spending distributions.",
+  description: "A responsive dashboard for logging daily expenses, managing budgets, and analyzing spending distributions.",
 };
 
 export default function RootLayout({

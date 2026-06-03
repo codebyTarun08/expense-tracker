@@ -75,7 +75,7 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const submitHandler = (e: React.FormEvent) => {
     e.preventDefault();
     if (!validateForm()) return;
 
@@ -115,8 +115,7 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({
         )}
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
-        {/* Amount Input */}
+      <form onSubmit={submitHandler} className="space-y-4">
         <div>
           <label className="block text-xs font-black uppercase tracking-wider text-black mb-1.5">
             Amount ({currencySymbol})
@@ -141,7 +140,7 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({
           )}
         </div>
 
-        {/* Category Input */}
+        
         <div>
           <label className="block text-xs font-black uppercase tracking-wider text-black mb-1.5">
             Category
@@ -159,7 +158,7 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({
                 </option>
               ))}
             </select>
-            {/* Native dropdown custom indicator */}
+          
             <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-black">
               <svg className="h-4 w-4 fill-current stroke-2" viewBox="0 0 20 20">
                 <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" />
@@ -172,8 +171,6 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({
             </p>
           )}
         </div>
-
-        {/* Date Input */}
         <div>
           <label className="block text-xs font-black uppercase tracking-wider text-black mb-1.5">
             Date Calendar
@@ -192,7 +189,6 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({
           )}
         </div>
 
-        {/* Note Input */}
         <div>
           <label className="block text-xs font-black uppercase tracking-wider text-black mb-1.5">
             Note (Optional)
@@ -206,7 +202,6 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({
           />
         </div>
 
-        {/* Submit Action Block */}
         <button
           type="submit"
           className="w-full bg-black text-white p-3.5 font-black uppercase tracking-widest border-2 border-black hover:bg-blue-600 hover:text-white transition-colors duration-150 rounded-none shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer"

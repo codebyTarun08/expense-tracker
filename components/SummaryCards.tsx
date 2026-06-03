@@ -16,7 +16,6 @@ export const SummaryCards: React.FC<SummaryCardsProps> = ({
 }) => {
   const { year: currentYear, month: currentMonth } = getCurrentMonthReference();
 
-  // 1. Calculate money spent this month
   const spentThisMonth = expenses.reduce((sum, exp) => {
     const expDate = new Date(exp.date);
     if (expDate.getFullYear() === currentYear && expDate.getMonth() === currentMonth) {
@@ -25,15 +24,13 @@ export const SummaryCards: React.FC<SummaryCardsProps> = ({
     return sum;
   }, 0);
 
-  // 2. Highest single expense
   const highestExpense = expenses.length > 0
     ? expenses.reduce((max, exp) => (exp.amount > max.amount ? exp : max), expenses[0])
     : null;
 
-  // 3. Category budget exceeding counter
   const categorySpending: Record<Category, number> = expenses.reduce((acc, exp) => {
     const expDate = new Date(exp.date);
-    // Budget check usually applies to the current month's spending
+  
     if (expDate.getFullYear() === currentYear && expDate.getMonth() === currentMonth) {
       acc[exp.category] = (acc[exp.category] || 0) + exp.amount;
     }
@@ -45,13 +42,11 @@ export const SummaryCards: React.FC<SummaryCardsProps> = ({
     return spent > b.limit;
   });
 
-  // 4. Overalls
   const totalAllTime = expenses.reduce((sum, e) => sum + e.amount, 0);
 
   return (
     <div id="summary-panel" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-      
-      {/* 1. Spent This Month */}
+
       <div 
         id="card-spent-this-month" 
         className="bg-black text-white p-6 border-3 border-black shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] flex flex-col justify-between transition-transform duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5"
@@ -73,7 +68,6 @@ export const SummaryCards: React.FC<SummaryCardsProps> = ({
         </div>
       </div>
 
-      {/* 2. Highest Single Expense */}
       <div 
         id="card-highest-expense" 
         className=" bg-[#c6ffe6] text-black p-6 border-3 border-black shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] flex flex-col justify-between transition-transform duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5"
@@ -102,7 +96,6 @@ export const SummaryCards: React.FC<SummaryCardsProps> = ({
         )}
       </div>
 
-      {/* 3. Budget Status */}
       <div 
         id="card-budget-status" 
         className="bg-[#ffc6fd] text-black p-6 border-3 border-black shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] flex flex-col justify-between transition-transform duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5"
@@ -126,7 +119,6 @@ export const SummaryCards: React.FC<SummaryCardsProps> = ({
         </div>
       </div>
 
-      {/* 4. Total Logged Spend (White Block) */}
       <div 
         id="card-total-aggregated" 
         className="bg-[#ffde98] text-black p-6 border-3 border-black shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] flex flex-col justify-between transition-transform duration-200 hover:-translate-x-0.5 hover:-translate-y-0.5"

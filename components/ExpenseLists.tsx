@@ -21,28 +21,24 @@ export const ExpenseList: React.FC<ExpenseListProps> = ({
   onDeleteExpense,
   currencySymbol,
 }) => {
-  // Filter settings
+
   const [categoryFilter, setCategoryFilter] = useState<Category | 'All'>('All');
   const [dateFilter, setDateFilter] = useState<DateFilterType>('all');
   const [customStart, setCustomStart] = useState<string>('');
   const [customEnd, setCustomEnd] = useState<string>('');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  // Sorting
   const [sortDirection, setSortDirection] = useState<'desc' | 'asc'>('desc');
 
   const { year: REF_YEAR, month: REF_MONTH } = getCurrentMonthReference();
 
-  // 1. Core Filtering Logic
   const filteredExpenses = useMemo(() => {
     let result = [...expenses];
 
-    // Filter by Category
     if (categoryFilter !== 'All') {
       result = result.filter((e) => e.category === categoryFilter);
     }
 
-    // Filter by Search Query
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
       result = result.filter(
@@ -50,7 +46,6 @@ export const ExpenseList: React.FC<ExpenseListProps> = ({
       );
     }
 
-    // Filter by Date Range
     if (dateFilter === 'this-month') {
       result = result.filter((e) => {
         const d = new Date(e.date);
@@ -59,7 +54,6 @@ export const ExpenseList: React.FC<ExpenseListProps> = ({
     } else if (dateFilter === 'last-month') {
       result = result.filter((e) => {
         const d = new Date(e.date);
-        // May 2026
         return d.getFullYear() === REF_YEAR && d.getMonth() === (REF_MONTH - 1);
       });
     } else if (dateFilter === 'custom') {
@@ -76,8 +70,6 @@ export const ExpenseList: React.FC<ExpenseListProps> = ({
         return true;
       });
     }
-
-    // Sort by Date (newest first by default, with option to toggle)
     result.sort((a, b) => {
       const timeA = new Date(a.date).getTime();
       const timeB = new Date(b.date).getTime();
@@ -87,7 +79,7 @@ export const ExpenseList: React.FC<ExpenseListProps> = ({
     return result;
   }, [expenses, categoryFilter, dateFilter, customStart, customEnd, searchQuery, sortDirection]);
 
-  // CSV Generation
+  
   const handleExportCSV = () => {
     if (filteredExpenses.length === 0) return;
 

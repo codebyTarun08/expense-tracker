@@ -1,8 +1,6 @@
-import React from 'react';
 import AppClient from '../components/AppClient';
 
 export default function Page() {
-  // Server component — renders a client shell for interactive parts.
   return (
     <main className="min-h-screen bg-[#FAFAFA] text-[#111111] font-sans selection:bg-[#EFFF00] selection:text-black p-4 sm:p-8">
       <div className="mx-auto max-w-7xl">
@@ -17,7 +15,7 @@ export default function Page() {
           </div>
         </header>
 
-        {/* Client-managed interactive application */}
+        
         <AppClient />
 
         <footer id="app-credits" className="py-12 border-t-4 border-black text-center mt-12">

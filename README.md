@@ -6,7 +6,7 @@ Expense Tracker is a modern personal finance web application built to help users
 
 ## Tech Stack
 
-- **Frontend:** React
+- **Frontend:** React/Next JS
 - **Language:** TypeScript
 - **Bundler / Build:** turbopack
 - **Styling:** Tailwind CSS 
@@ -21,26 +21,22 @@ Expense Tracker is a modern personal finance web application built to help users
 
 2. **Categorize Spending**
    - Each transaction is grouped into categories such as Food, Transport, Utilities, Housing, and Savings.
-   - The category breakdown is used to display visual summaries and filter views.
 
 3. **View History**
    - Users can browse recent transactions, search by text, filter by date range, and sort by amount, date, or category.
    - A summary dashboard shows totals for income, expenses, and overall balance.
 
 4. **Track Budgets and Goals**
-   - Users can define spending targets or savings goals and compare progress against those benchmarks.
    - Alerts or visual cues highlight when a budget is approaching its limit.
 
 5. **Persist Data**
-   - Transaction history and user preferences are stored locally so the application stays available offline.
    - Local storage ensures data remains across refreshes and browser restarts.
 
 ## Design Overview
 
 - **Responsive UI**: Designed to work well on desktop and mobile screens, with adaptive layouts for compact and expanded displays.
-- **Component-driven architecture**: The interface is composed of reusable components such as transaction cards, charts, filters, and input forms.
-- **Clear visual hierarchy**: Key financial metrics are displayed prominently, while transaction details remain easy to scan.
-- **Accessible interactions**: Form controls, buttons, and navigation elements are optimized for keyboard and touch input.
+- **Component based architecture**: The interface is composed of reusable components.
+- **Clear visual hierarchy**: Key financial metrics are displayed
 
 ## Core Features
 
@@ -50,7 +46,6 @@ Expense Tracker is a modern personal finance web application built to help users
 - Filter transactions by category and date range
 - Sort transaction history by date, amount, and category
 - Persistent storage using browser local storage
-- Responsive layout for mobile and desktop
 
 ## Advanced Features
 
@@ -59,5 +54,48 @@ Expense Tracker is a modern personal finance web application built to help users
 - **Search and filtering**: Full-text search across transaction titles and notes plus custom filters.
 - **Custom categories**: Add or edit categories to match user-specific spending habits.
 - **Import / export support**: Export transactions to CSV or JSON for backups and reporting.
-- **Theming**: Light and dark mode support with smooth UI transitions.
-- **Offline-first behavior**: Work offline with local caching and synchronization readiness.
+
+## Run Locally
+
+### Prerequisites
+
+- Node.js installed
+- npm available from the command line
+
+### Steps
+
+1. Open a terminal in the project folder:
+   ```powershell
+   cd "D:\expense-tracker"
+   ```
+2. Install dependencies:
+   ```powershell
+   npm install
+   ```
+3. Start the development server:
+   ```powershell
+   npm run dev
+   ```
+4. Open the app in your browser at the local URL `http://localhost:3000`shown by the dev server.
+
+
+## What Works
+
+- Adding new transactions with title, amount, category, date, and optional notes
+- Editing and deleting existing transaction entries
+- Viewing transaction history in a list format
+- Basic category filtering and sorting of entries
+- Persistent storage of transaction data in the browser using local storage
+- Responsive layout for desktop and mobile views
+
+## What Does Not Work Yet / Known Limitations
+
+- Cloud sync or multi-device data synchronization is not implemented
+- Some advanced budget tracking views or goal progress charts may be placeholders or partially implemented
+- User authentication and profile management are not included
+
+## What I Would Improve With More Time
+
+- Add a real backend or cloud storage layer for cross-device sync and data backup
+- Add goal tracking dashboards with clearer progress indicators and visual budgeting alerts
+- Improve filtering and reporting for monthly summaries, category trends, and recurring expenses
